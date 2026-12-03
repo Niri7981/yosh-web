@@ -80,7 +80,7 @@ export default function AuthoritySection() {
           <div className="execution-diagram" data-denied={!allowed}>
             <div className="evaluation-path" aria-hidden="true"><motion.span className="evaluation-trace" animate={{ scaleY: reachedAuthority ? 1 : phase === "checking" ? 0.45 : 0 }} transition={{ duration: reducedMotion ? 0 : 0.24 }} /></div>
             <span className="sequence-arrow" aria-hidden="true">↓</span>
-            <span className="sequence-result" data-reached={reachedAuthority}>{allowed ? t.common.within : t.common.outside}</span>
+            <span className="sequence-result" data-reached={reachedAuthority}>{allowed ? copy.within : copy.outside}</span>
             <span className="sequence-arrow" aria-hidden="true">↓</span>
             <span className="sequence-result decision-result" data-reached={phase === "resolved"}>{allowed ? t.common.approved : t.common.denied}</span>
             <p className="reservation-result">{phase === "resolved" ? allowed ? copy.reserved : copy.notReserved : copy.evaluating}</p>
@@ -90,7 +90,6 @@ export default function AuthoritySection() {
           </div>
         </div>
       </div>
-      <p className="outcome-principle editorial-inset">{copy.principle[0]}<br />{copy.principle[1]}</p>
     </section>
   );
 }

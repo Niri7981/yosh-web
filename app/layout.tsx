@@ -1,20 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./engraving-layout.css";
 
 export const metadata: Metadata = {
-  title: "Yosh — API payments in Codex, within your limits",
+  title: "Yosh — Paid APIs for your agents, within your budget",
   description:
-    "Use Yosh in Codex to buy APIs within your limits. Local wallet custody, Spend Grants, x402 and MPP Solana Charge. Plugin preview for Apple Silicon macOS.",
+    "Let your agents buy API data within the limits you set. Install Yosh on your Mac, connect your agents and track their purchases in one place.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141412",
-  colorScheme: "dark",
+  themeColor: "#F5EDDD",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>{children}</body>
     </html>
   );

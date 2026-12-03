@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724">
+  <defs>
+    <pattern id="rail" width="156" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 12h156v4H0zM0 31h156v3H0z" fill="#F5EDDD" fill-opacity=".86" />
+      <path d="M0 12.3h156M0 16h156M0 30.8h156M0 34h156" fill="none" stroke="#54483A" stroke-width="1.25" opacity=".84" />
+      <path d="M0 15h156m-156 18h156m-143-19 8 1m22-2 10 .5m30 1 17-1m19 0 7 .8m-89 18 11-1m36 0 14 .6m22-.8 10 .7" fill="none" stroke="#54483A" stroke-width=".9" opacity=".48" />
+      <path d="M72 43v-3h2V9c-3-1-3-4 1-6 3-2 8-2 11 0 4 2 4 5 1 6v31h2v3Z" fill="#F5EDDD" stroke="#54483A" stroke-width="1.5" />
+      <path d="M74 9c3 1 10 1 13 0m-13 2c3 1 10 1 13 0m-13 28c3 1 10 1 13 0m-3-26v25m-3-25v24m-3-23v15m-2-14v8m-1-18c3-1 6-2 9-1m-9 15 9-6m-9 13 9-6m-9 13 9-6m-9 13 9-6" fill="none" stroke="#54483A" stroke-width=".72" opacity=".7" />
+    </pattern>
+  </defs>
+  <g transform="translate(0 271)">
+    <path d="M0 0h2172v44H0z" fill="url(#rail)" />
+    <path d="M0 43 2172 42m-2172 2h2172" fill="none" stroke="#54483A" stroke-width="1" opacity=".70" />
+  </g>
+</svg>

@@ -5,16 +5,21 @@ export const primaryChapters = [
   { label: "Roadmap", href: "#roadmap" },
 ] as const;
 
-// Repository identifiers are internal names; the public product is Yosh.
+export const previewVersion = "0.2.20";
+const repository = "https://github.com/Niri7981/Yosh";
+const guides = `${repository}/blob/main/docs/guides`;
+
 export const sourceLinks = {
-  pluginDownload: "/downloads/yosh-plugin-0.2.13-macos-arm64.zip",
-  pluginChecksum: "/downloads/yosh-plugin-0.2.13.sha256",
-  github: "https://github.com/Niri7981/Yosh",
+  installer: "/mac.sh",
+  pluginDownload: `/downloads/yosh-${previewVersion}-macos-installer.2.zip`,
+  pluginChecksum: `/downloads/yosh-${previewVersion}-macos-installer.2.zip.sha256`,
+  github: repository,
   githubProfile: "https://github.com/Niri7981",
   xProfile: "https://x.com/nirimyq",
-  installation: "https://github.com/Niri7981/Yosh/blob/main/README.md",
-  mcp: "https://github.com/Niri7981/Yosh/blob/main/README.md#get-started-with-the-plugin",
-  architecture: "https://github.com/Niri7981/Yosh/tree/main/docs",
+  installation: `${guides}/local-install.md`,
+  mcp: `${guides}/host-plugins.md`,
+  dot: `${guides}/host-plugins.md#dot-in-chatgpt`,
+  architecture: `${repository}/tree/main/docs`,
   download: "https://github.com/Niri7981/Yosh/releases/download/v0.1.0-beta/Yosh-0.1.0-beta-arm64.dmg",
   release: "https://github.com/Niri7981/Yosh/releases/tag/v0.1.0-beta",
 };

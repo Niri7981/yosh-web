@@ -1,10 +1,10 @@
 "use client";
 
-import PermissionSpirit from "@/components/PermissionSpirit";
+import BridgeOpening from "@/components/BridgeOpening";
+import BridgeChapterSigns from "@/components/BridgeChapterSigns";
 import PurchaseFlowSection from "@/components/PurchaseFlowSection";
 import AuthoritySection from "@/components/AuthoritySection";
 import BoundedAuthoritySection from "@/components/BoundedAuthoritySection";
-import ScrollRuler from "@/components/ScrollRuler";
 import MembersSection from "@/components/MembersSection";
 import ControlSection from "@/components/ControlSection";
 import ActivitySection from "@/components/ActivitySection";
@@ -18,8 +18,7 @@ import DocsSection from "@/components/DocsSection";
 import RoadmapSection from "@/components/RoadmapSection";
 import FAQPreviewSection from "@/components/FAQPreviewSection";
 import { LanguageProvider, useLanguage } from "@/components/LanguageProvider";
-
-
+import styles from "./chapter-scenery.module.css";
 
 export default function Home() {
   return <LanguageProvider><HomeContent /></LanguageProvider>;
@@ -30,46 +29,34 @@ function HomeContent() {
   return (
     <>
       <a className="skip-link" href="#content">{t.accessibility.skip}</a>
-      <ScrollRuler />
       <main id="content" tabIndex={-1}>
-        <section className="first-screen" id="top" aria-label={t.accessibility.hero}>
-          <div className="editorial-sheet">
-            <SiteNavigation />
-            <HeroContents />
-
-            <div className="intro-copy" id="concept">
-              <div className="intro-download">
-                <a className="intro-download-button" href="#get-started"><span aria-hidden="true">↓</span>{t.getStarted.downloadLabel}</a>
-                <div className="intro-download-meta">
-                  <span>{t.getStarted.downloadVersion}</span>
-                  <span>{t.getStarted.downloadPlatform}</span>
-                </div>
-                <p className="intro-download-caveat">{t.getStarted.downloadCaveat}</p>
-              </div>
-              <div className="intro-explanation">
-                <p>{t.hero.bodySecondary}</p>
-                <p>{t.hero.bodyPrimary}</p>
-              </div>
-
-            </div>
+        <section className="engraved-hero" id="top" aria-label={t.accessibility.hero}>
+          <SiteNavigation />
+          <HeroContents />
+          <div className="engraved-hero-scene" id="bridge-crossing">
+            <BridgeOpening />
+            <BridgeChapterSigns />
           </div>
-          <PermissionSpirit />
         </section>
-        <div className="continuation-sheet">
-          <GetStartedSection />
+        <div className="engraved-introduction" id="concept">
+          <p>{t.hero.bodySecondary}</p>
+          <p>{t.hero.bodyPrimary}</p>
+        </div>
+        <div className={`continuation-sheet ${styles.story}`}>
+          <ActivitySection />
+          <MembersSection />
           <PurchaseFlowSection />
           <AuthoritySection />
           <BoundedAuthoritySection />
-          <MembersSection />
+          <GetStartedSection />
           <ControlSection />
           <SecuritySection />
-          <ActivitySection />
           <PermissionLayerSection />
           <DocsSection />
           <RoadmapSection />
           <FAQPreviewSection />
-          <ClosingSection />
         </div>
+        <ClosingSection />
       </main>
     </>
   );
