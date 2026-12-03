@@ -1,4 +1,5 @@
 import { useLanguage } from "@/components/LanguageProvider";
+import { sourceLinks } from "@/lib/links";
 
 export default function SecuritySection() {
   const { t } = useLanguage();
@@ -9,12 +10,11 @@ export default function SecuritySection() {
         <div className="section-copy">
           <h2 className="editorial-title" id="security-title">{copy.title[0]}<br />{copy.title[1]}</h2>
           <p className="editorial-body">{copy.body}</p>
-          <p className="section-followup"><a className="text-link" href="#docs">{copy.link}</a></p>
+          <p className="section-followup"><a className="text-link" href={`${sourceLinks.mcp}#purchases-from-a-local-host`} target="_blank" rel="noreferrer">{copy.link}</a></p>
         </div>
         <div className="security-boundaries">
           <p className="quiet-label">{copy.agentCannot}</p>
           <ul>{copy.boundaries.map((boundary) => <li key={boundary}>{boundary}</li>)}</ul>
-          <p className="quiet-note">{copy.note}</p>
         </div>
       </div>
     </section>

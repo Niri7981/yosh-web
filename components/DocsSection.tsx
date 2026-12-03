@@ -1,7 +1,8 @@
 import { sourceLinks } from "@/lib/links";
 import { useLanguage } from "@/components/LanguageProvider";
+import ChapterHeading from "@/components/ChapterHeading";
 
-const guideHrefs = ["#get-started", sourceLinks.mcp, "#spend-grant", sourceLinks.mcp, "#security", sourceLinks.architecture, sourceLinks.github];
+const guideHrefs = [sourceLinks.installation, sourceLinks.mcp, sourceLinks.dot, `${sourceLinks.mcp}#purchases-from-a-local-host`];
 
 export default function DocsSection() {
   const { t } = useLanguage();
@@ -10,16 +11,20 @@ export default function DocsSection() {
     <section className="essay-section docs-section" id="docs" aria-labelledby="docs-title">
       <div className="editorial-pair editorial-inset gateway-composition">
         <div className="section-copy">
-          <h2 className="editorial-title" id="docs-title">{copy.title[0]}<br />{copy.title[1]}</h2>
+          <ChapterHeading chapter="docs" id="docs-title" text={copy.title.join("\n")} />
           <p className="editorial-body">{copy.body}</p>
-          <p className="quiet-note docs-requirements">{copy.requirements[0]}<br />{copy.requirements[1]}<br />{copy.requirements[2]}</p>
-          <a className="text-link docs-installation" href="#get-started">{copy.installation}</a>
         </div>
         <ul className="docs-links">
-          {copy.guides.map((guide, index) => <li key={index}><a href={guideHrefs[index]} target={guideHrefs[index].startsWith("https:") ? "_blank" : undefined} rel={guideHrefs[index].startsWith("https:") ? "noreferrer" : undefined}><span>{guide.title}</span><span className="link-direction" aria-hidden="true">{guideHrefs[index].startsWith("https:") ? "↗" : "→"}</span><small>{guide.description}</small></a></li>)}
+          {copy.guides.map((guide, index) => (
+            <li key={guideHrefs[index]}>
+              <a href={guideHrefs[index]} target="_blank" rel="noreferrer">
+                <span>{guide.title}</span><span className="link-direction" aria-hidden="true">↗</span>
+                <small>{guide.description}</small>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
-      <p className="quiet-note documentation-note editorial-inset">{copy.note}</p>
     </section>
   );
 }

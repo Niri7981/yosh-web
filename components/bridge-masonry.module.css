@@ -1,0 +1,39 @@
+.masonry,
+.sleeper {
+  --masonry-width: max(110cqw, 258cqh);
+}
+
+[data-mode="footer"] :is(.masonry, .sleeper) {
+  --masonry-width: max(110cqw, 309cqh);
+}
+
+.masonry {
+  position: absolute;
+  aspect-ratio: 2172 / 724;
+  width: var(--masonry-width);
+  left: calc(86% - var(--masonry-width) * 1817 / 2172);
+  top: calc(var(--deck-top) - var(--masonry-width) * 313 / 2172);
+  background: url("/engraving/bridge-ending.webp") center / 100% 100% no-repeat;
+  filter: sepia(.7);
+}
+
+.sleeper {
+  position: absolute;
+  visibility: hidden;
+  width: var(--ghost-size);
+  aspect-ratio: 1;
+  left: 86%;
+  top: calc(var(--deck-top) - var(--masonry-width) * 67 / 2172 - var(--ghost-size) * var(--sleep-support, .38625));
+  transform: translate(-50%, -50%);
+  background: url("/engraving/ghost-sleeping.svg") center / contain no-repeat;
+}
+
+[data-animation="static"] .sleeper {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleeper { visibility: visible; }
+}
+
+[data-opening-art][data-animation="ready"] .sleeper { visibility: hidden; }

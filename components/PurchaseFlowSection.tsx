@@ -1,35 +1,36 @@
 "use client";
 
 import { useLanguage } from "@/components/LanguageProvider";
+import ChapterHeading from "@/components/ChapterHeading";
 
 const copy = {
   zh: {
-    eyebrow: "工作原理", title: "先授权，再完成购买。",
-    intro: "Agent 需要外部付费 API、数据或工具时，先由你决定允许购买的资源和额度，再由 Yosh 检查并执行受支持的购买。",
+    eyebrow: "购买流程", title: "让 Codex 查一份 SOL 行情。",
+    intro: "假设你想研究 SOL 的价格。你愿意为这家行情 API 的数据花 0.40 测试 USDC，每次最多 0.20，有效期一小时。",
     steps: [
-      ["连接 Agent", "通过 MCP 接入 Agent。连接成功，并不意味着它已经获得支出权限。"],
-      ["创建 SpendGrant", "为具体资源设置授权金额、单笔上限和有效期。登记 API 不会自动授权。"],
-      ["提交购买请求", "Agent 提交资源、允许的输入及请求标识；付款金额来自报价。"],
-      ["检查权限与预算", "本地 Authority 核对授权、有效期、预算和暂停状态，再预占额度。"],
-      ["付款", "签名前及首次提交前再次检查；由独立签名边界执行受支持的 x402 或 MPP Solana Charge 付款。"],
-      ["交付并记录", "取得 API 返回内容，分别记录付款和交付结果。付款成功不等于交付成功。"],
+      ["交代任务", "让 Codex 查 SOL 最新价格，用在你的研究笔记里。"],
+      ["批准预算", "在 Yosh 的本地页面确认使用哪家 API、每次能花多少、何时到期。"],
+      ["取得报价", "Codex 请求最新价格。示例中的 API 为这次查询报价 0.20 测试 USDC。"],
+      ["检查额度", "Yosh 检查这份报价是否在你给 Codex 的单笔上限和剩余预算内。"],
+      ["支付数据费", "实际购买时，Yosh 预留额度并在本地签名，钱包密钥留在你的设备上。"],
+      ["拿到数据", "API 返回行情，Codex 就能引用它。你可以在购买记录里分别查看付款和交付结果。"],
     ],
-    boundary: "授权过期、预算不足或新付款暂停时，请求会被拒绝。交易结果未知时，需要先核对结果，不能把未知当成失败直接重付。",
-    cta: "试用交互原型 →", note: "模拟体验 · 不连接钱包，不签名，不发送交易。",
+    boundary: "下面可以试两种报价。如果你暂停新付款，或一小时的授权已到期，即使报价够低也无法购买。",
+    cta: "试试这两种报价 →", note: "使用测试金额，无需钱包。",
   },
   en: {
-    eyebrow: "How it works", title: "From a task’s need to an authorized purchase.",
-    intro: "When an agent needs a paid API, data or tool, you define the resources and spending limits. Yosh checks that authority before executing a supported purchase.",
+    eyebrow: "How a purchase works", title: "Ask Codex for the price of SOL.",
+    intro: "Suppose you’re researching SOL. You give Codex an hour to spend up to 0.40 test USDC at one market data API, with a limit of 0.20 per call.",
     steps: [
-      ["Connect an agent", "Connect through MCP. A connection alone does not grant permission to spend."],
-      ["Create a SpendGrant", "Authorize a specific resource with a total, per-purchase limit and expiry. Registering an API does not authorize spending."],
-      ["Request a purchase", "The agent supplies a resource, allowed inputs and a request ID. The payment amount comes from a quote."],
-      ["Check policy and budget", "The local Authority checks the grant, expiry, budget and pause state before reserving funds."],
-      ["Pay", "Checks run again before signing and first submission. A separate signing boundary handles supported x402 or MPP Solana Charge payments."],
-      ["Deliver and record", "Retrieve the API response and record payment and delivery separately. A successful payment does not guarantee delivery."],
+      ["Give Codex a task", "Ask for the latest SOL price to use in your research notes."],
+      ["Approve a budget", "On Yosh’s local settings page, confirm the API, the spending limits and when permission expires."],
+      ["Get a quote", "Codex asks for the latest price. In this example, the API quotes 0.20 test USDC for the lookup."],
+      ["Check the price", "Yosh checks the quote against your per-call limit and the budget Codex has left."],
+      ["Pay for the data", "For a live purchase, Yosh sets the amount aside and signs locally. Your wallet key stays on your device."],
+      ["Use the result", "The API returns the price for Codex to cite. The purchase record shows whether the payment went through and whether the data arrived."],
     ],
-    boundary: "Expired grants, insufficient budgets and paused new payments block the request. An unknown transaction outcome must be checked before retrying payment.",
-    cta: "Try the interactive prototype →", note: "Simulation · No wallet connection, signing or transactions.",
+    boundary: "Try the two quotes below. Even an affordable quote needs current permission and an unpaused budget.",
+    cta: "Try the two quotes →", note: "Uses test amounts and requires no wallet.",
   },
 };
 
@@ -40,7 +41,7 @@ export default function PurchaseFlowSection() {
     <section className="essay-section purchase-flow-section" id="how-it-works" aria-labelledby="purchase-flow-title">
       <div className="editorial-inset">
         <p className="purchase-flow-eyebrow">{c.eyebrow}</p>
-        <h2 className="editorial-title" id="purchase-flow-title">{c.title}</h2>
+        <ChapterHeading chapter="how-it-works" id="purchase-flow-title" text={c.title} />
         <p className="purchase-flow-intro">{c.intro}</p>
         <ol className="purchase-flow-steps">
           {c.steps.map(([title, body], index) => (
@@ -48,7 +49,7 @@ export default function PurchaseFlowSection() {
           ))}
         </ol>
         <p className="purchase-flow-boundary">{c.boundary}</p>
-        <div className="purchase-flow-actions"><a href="/prototype/index.html">{c.cta}</a><span>{c.note}</span></div>
+        <div className="purchase-flow-actions"><a href="#policy-check">{c.cta}</a><span>{c.note}</span></div>
       </div>
     </section>
   );

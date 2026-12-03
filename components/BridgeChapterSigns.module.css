@@ -1,0 +1,126 @@
+.signs {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0 26%;
+  bottom: 47%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+.sign {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  height: clamp(57px, 6.6vw, 92px);
+  padding: clamp(3px, .75vw, 10px) 3px 0;
+}
+
+
+.post {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: clamp(15px, 1.65vw, 24px);
+  height: 100%;
+  transform: translateX(-50%);
+  fill: color-mix(in srgb, var(--bg), currentColor 20%);
+  stroke: currentColor;
+  stroke-width: 1.3px;
+  stroke-linejoin: round;
+}
+
+.postDetails {
+  fill: none;
+  stroke-width: .8px;
+  opacity: .75;
+}
+
+.link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: min(100%, 4.25rem);
+  max-width: 100%;
+  padding-inline: clamp(8px, 1.5vw, 21px);
+  color: inherit;
+  font: italic 400 clamp(16px, 1.55vw, 23px) / 1 var(--font-serif);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.link span { position: relative; }
+
+.plaque {
+  position: absolute;
+  inset: 50% 0 auto;
+  width: 100%;
+  height: clamp(29px, 3vw, 42px);
+  transform: translateY(-50%);
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+
+.face,
+.inset,
+.grain { vector-effect: non-scaling-stroke; }
+
+.face {
+  fill: color-mix(in srgb, var(--bg), currentColor 4%);
+  stroke-width: 1.4px;
+}
+
+.inset { stroke-width: .9px; opacity: .8; }
+.grain { stroke-width: .5px; opacity: .55; }
+
+.link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .18em; }
+.link:is(:hover, :focus-visible) .face { fill: color-mix(in srgb, var(--bg), currentColor 11%); }
+
+:global(html[lang="zh-CN"]) .link { font-size: clamp(14px, 1.3vw, 19px); font-style: normal; }
+
+.signs[data-mode="footer"] { bottom: 58%; }
+
+@media (min-width: 1000px) {
+  .signs .sign:first-child { left: 4.25vw; }
+}
+
+@media (max-width: 620px) {
+  .signs {
+    right: 29%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr) minmax(0, .78fr) minmax(0, 1.1fr);
+  }
+  .signs .sign { padding-inline: 1px; }
+  .signs .link { min-width: 44px; padding-inline: 5px; font-size: clamp(13px, 3.5vw, 16px); }
+  .signs .plaque { height: 26px; }
+}
+
+@media (max-width: 440px) {
+  /* The first low post lets Yosh read, then rise over the narrow second plaque. */
+  .signs .sign:first-child {
+    align-self: end;
+    height: 42px;
+    padding-top: 0;
+  }
+  .signs .sign:nth-child(2) {
+    left: 17px;
+    align-self: end;
+    height: 62px;
+  }
+  .signs .sign:nth-child(2) .link {
+    width: 46px;
+    white-space: normal;
+    line-height: .94;
+  }
+  .signs .sign:nth-child(2) .plaque { height: 32px; }
+  .signs .sign:nth-child(3) { left: 3px; }
+  .signs .sign:nth-child(4) { left: 4px; }
+  .signs .sign { align-self: end; }
+}

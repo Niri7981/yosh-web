@@ -1,0 +1,108 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+
+.fallback,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback {
+  --art-width: max(100cqw, 258cqh);
+  --deck-top: 53cqh;
+  --ghost-size: clamp(87px, 10.2cqw, 155px);
+}
+
+.scene[data-mode="footer"] .fallback {
+  --art-width: max(100cqw, 309cqh);
+  --deck-top: 42cqh;
+}
+
+.landscape {
+  position: absolute;
+  inset-inline-start: 50%;
+  top: calc(var(--deck-top) - var(--art-width) * 0.144);
+  aspect-ratio: 3;
+  width: var(--art-width);
+  transform: translateX(-50%);
+  background: center / 100% 100% no-repeat;
+}
+
+.landscape { background-image: url("/engraving/landscape.webp"); filter: sepia(.7); }
+
+.scene[data-mode="hero"] {
+  mask-image: linear-gradient(to bottom, black 53%, transparent calc(53% + 4px));
+}
+
+.canvas {
+  visibility: hidden;
+}
+
+.scene[data-animation="ready"] .canvas {
+  visibility: visible;
+}
+
+.scene[data-animation="ready"] .fallback {
+  visibility: hidden;
+}
+
+.scene[data-renderer="ink"] .fallback { visibility: visible; }
+.scene [data-bridge-overlay] { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.scene[data-animation="ready"] [data-bridge-overlay] { visibility: visible; }
+
+@container (max-width: 619px) {
+  .landscape {
+    aspect-ratio: 2.55;
+    width: 116cqw;
+    top: calc(var(--deck-top) - 19.65cqw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-animation] .canvas { visibility: hidden; }
+  .scene[data-animation] .fallback { visibility: visible; }
+}
+
+.scene[data-opening-art][data-animation="ready"] .fallback { visibility: visible; }
+
+.performance {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.performer,
+.grip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.performer { visibility: hidden; }
+.performance[data-animation="ready"] .performer { visibility: visible; }
+
+.grip {
+  padding: 0;
+  border: 0;
+  border-radius: 46%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grip[hidden] { display: none; }
+.grip[data-grabbing="true"] { cursor: grabbing; }
+.grip:focus-visible { outline: 1px dashed currentColor; outline-offset: 2px; }

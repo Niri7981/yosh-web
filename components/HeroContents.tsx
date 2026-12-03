@@ -1,19 +1,22 @@
-import { primaryChapters } from "@/lib/links";
 import { useLanguage } from "@/components/LanguageProvider";
+import TypedText from "@/components/TypedText";
 
 export default function HeroContents() {
   const { locale, t } = useLanguage();
-  const chapterLabels = [t.nav.product, t.nav.howItWorks, t.nav.docs, t.nav.roadmap];
 
   return (
-    <>
-      <p className="plugin-eyebrow">CODEX PLUGIN · x402 + MPP</p>
-      <h1 className="permission-heading" lang={locale === "zh" ? "zh-CN" : "en"}>
-        {t.hero.statement.map((line) => <span key={line}>{line}</span>)}
-      </h1>
-      <nav className="chapter-index" lang={locale === "zh" ? "zh-CN" : "en"} aria-label={t.nav.chapters}>
-        {primaryChapters.map((chapter, index) => <a href={chapter.href} key={chapter.href}>{chapterLabels[index]}</a>)}
-      </nav>
-    </>
+    <div className="engraved-hero-content">
+      <style>{"@media (prefers-reduced-motion: no-preference) { ::highlight(yosh-untyped) { color: transparent; } }"}</style>
+      <TypedText key={locale} as="h1" className="engraved-heading" text={t.hero.statement} />
+      <p className="engraved-subtitle">{t.hero.subtitle}</p>
+      <div className="engraved-actions">
+        <a className="engraved-button engraved-button-primary" href="#get-started">
+          {t.getStarted.downloadLabel}<span aria-hidden="true">→</span>
+        </a>
+        <a className="engraved-button" href="#activity">{t.hero.exampleLink}</a>
+        <a className="engraved-docs" href="#docs">{t.nav.docs}</a>
+      </div>
+      <p className="engraved-version"><span>{t.hero.hosts}</span><span>{t.hero.dotAccess}</span></p>
+    </div>
   );
 }

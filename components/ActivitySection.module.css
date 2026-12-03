@@ -1,0 +1,17 @@
+@media (max-width: 520px) {
+  :global(.activity-ledger) table.receipt {
+    min-width: 0;
+  }
+
+  .receipt thead th:first-child { width: 31%; }
+  .receipt thead th:nth-child(2) { width: 23%; }
+  .receipt thead th:nth-child(3) { width: 24%; }
+  .receipt thead th:last-child { width: 22%; }
+
+  .receipt :global(.ledger-status) {
+    white-space: normal;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .receipt :global(.ledger-status) > span { display: none; }
+}

@@ -1,0 +1,340 @@
+.engraved-hero,
+.engraved-footer {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+
+.engraved-hero {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.engraved-header {
+  width: min(100%, 88rem);
+  margin-inline: auto;
+  padding: clamp(22px, 3.4vh, 37px) clamp(22px, 5.8vw, 92px) 0;
+}
+
+.engraved-navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 48px);
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.15;
+}
+
+.engraved-navigation-left,
+.engraved-navigation-resources,
+.engraved-navigation-tools,
+.engraved-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.engraved-navigation-left,
+.engraved-navigation-resources { gap: 6px clamp(11px, 1.65vw, 27px); }
+.engraved-navigation-right { position: relative; }
+.engraved-navigation-resources,
+.engraved-navigation-tools { justify-content: flex-end; }
+
+.engraved-navigation-tools {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.engraved-socials { gap: 6px; }
+.engraved-socials a { display: grid; place-items: center; min-width: 24px; min-height: 24px; }
+.engraved-socials svg { display: block; width: 13px; height: 13px; }
+
+.engraved-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  width: fit-content;
+  color: var(--text-primary);
+  font: 400 clamp(60px, 5.9vw, 94px) / .8 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.045em;
+  text-decoration: none;
+}
+
+.engraved-brand .mark-ghost {
+  display: block;
+  width: clamp(50px, 5.25vw, 82px);
+  height: auto;
+  margin-bottom: 7px;
+}
+
+.engraved-navigation a,
+.engraved-footer-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.engraved-hero a:focus-visible,
+.engraved-footer a:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 5px;
+}
+
+.engraved-hero-content {
+  padding: clamp(25px, 3.4vh, 43px) 16px 0;
+  text-align: center;
+}
+
+.engraved-heading {
+  position: relative;
+  max-width: 80rem;
+  margin: 0 auto;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(43px, 5.1vw, 88px);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+
+.typed-text { position: relative; }
+
+.engraved-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: .86em;
+  background: var(--cursor);
+  pointer-events: none;
+}
+
+.engraved-cursor[data-blinking="true"] { animation: engraved-cursor-blink 620ms step-end 2; }
+
+@keyframes engraved-cursor-blink {
+  50% { opacity: 0; }
+}
+
+.engraved-subtitle {
+  margin: 13px auto 0;
+  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.3vw, 34px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.engraved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px clamp(11px, 1.35vw, 22px);
+  margin-top: clamp(18px, 3vh, 31px);
+}
+
+.engraved-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 49px;
+  padding: 7px clamp(14px, 1.55vw, 25px);
+  border: 1px solid var(--text-primary);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.engraved-button svg { width: .72em; height: .72em; }
+.engraved-button-primary { background: var(--text-primary); color: var(--bg); }
+.engraved-button-primary span { font: 400 .8em / 1 var(--font-sans); }
+
+.engraved-docs {
+  padding: 9px 2px;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.55vw, 23px);
+  text-underline-offset: .22em;
+  text-decoration-color: var(--rule);
+}
+
+.engraved-version {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 12px;
+  margin: 13px auto 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.engraved-version span + span::before { content: "·"; margin-right: 12px; }
+
+/* The landscape starts at the animated deck. Its scale and horizontal anchor
+   match bridgeMasonry so the last pier meets the cap at every viewport size. */
+.engraved-hero-scene {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 0;
+  container-type: size;
+  min-height: clamp(310px, 37vw, 535px);
+  margin-top: clamp(6px, 1vw, 18px);
+}
+
+.engraved-hero-scene::after {
+  --plate-width: max(100cqw, calc(258cqh / 1.1));
+  --plate-left: calc(86cqw - var(--plate-width) * .86);
+  /* Each bank occupies 556 of the 1672 pixels in the original composition. */
+  --bank-width: calc(100cqw * 556 / 1672);
+  --bank-top: calc(var(--plate-width) * 271 / 1672);
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 53% 0 auto;
+  height: calc(var(--plate-width) * 573 / 1672);
+  background:
+    url("/engraving/valley-bank-left.webp") left var(--bank-top) / var(--bank-width) auto no-repeat,
+    url("/engraving/valley-bank-right.webp") right var(--bank-top) / var(--bank-width) auto no-repeat,
+    url("/engraving/bridge-valley.webp") var(--plate-left) top / var(--plate-width) auto no-repeat;
+  mask-image: linear-gradient(transparent, black 4px);
+}
+
+.engraved-introduction {
+  position: relative;
+  width: min(calc(100% - 48px), clamp(26rem, 31vw, 38rem));
+  margin-inline: auto;
+  padding-block: clamp(62px, max(6.5vw, calc(23.5vw - 251px)), 330px) clamp(34px, 3.5vw, 64px);
+  color: var(--text-primary);
+}
+
+.engraved-introduction p {
+  margin: 0;
+  font: 400 clamp(26px, 2.2vw, 40px) / 1.23 var(--font-serif);
+  text-wrap: pretty;
+}
+
+.engraved-introduction p + p {
+  margin-top: 16px;
+  color: var(--text-body);
+  font: 400 clamp(16px, 1.27vw, 22px) / 1.65 var(--font-sans);
+}
+
+.engraved-footer {
+  background-color: var(--bg);
+}
+
+.engraved-footer-content {
+  z-index: 1;
+  order: 1;
+  flex: none;
+  padding: clamp(44px, 5vw, 80px) 16px 0;
+  text-align: center;
+}
+
+.engraved-footer-content .engraved-brand { margin-inline: auto; font-size: clamp(52px, 5vw, 76px); }
+.engraved-footer-content .mark-ghost { width: clamp(44px, 4.1vw, 54px); }
+
+.engraved-closing-statement {
+  margin: 22px auto 0;
+  color: var(--text-primary);
+  font: 400 clamp(30px, 3.5vw, 55px) / 1.15 var(--font-serif);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.engraved-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px clamp(21px, 3vw, 46px);
+  margin-top: 22px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.engraved-copyright {
+  margin: 18px auto 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.engraved-footer-scene {
+  position: relative;
+  order: 2;
+  height: clamp(270px, 34vw, 740px);
+  margin-top: clamp(-64px, -4vw, -26px);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%);
+  pointer-events: none;
+}
+
+.engraved-footer-scene img {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+html[lang="zh-CN"] .engraved-heading {
+  font-size: clamp(34px, 4.6vw, 74px);
+  letter-spacing: 0;
+  line-height: 1.19;
+}
+
+html[lang="zh-CN"] .engraved-navigation { font-size: clamp(15px, 1.35vw, 20px); }
+html[lang="zh-CN"] .engraved-subtitle { font-size: clamp(19px, 2vw, 30px); }
+html[lang="zh-CN"] .engraved-closing-statement { letter-spacing: 0; }
+
+@media (hover: hover) {
+  .engraved-navigation a:not(.engraved-brand):hover,
+  .engraved-footer-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .engraved-button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+  .engraved-docs:hover { text-decoration-color: currentColor; }
+}
+
+@media (max-width: 760px) {
+  .engraved-footer-scene {
+    height: clamp(260px, 39svh, 360px);
+    margin-top: 4px;
+  }
+  .engraved-footer-scene img { object-position: 64% bottom; }
+  .engraved-header { padding: 20px 15px 0; }
+  .engraved-navigation { grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 21px; font-size: clamp(15px, 3.4vw, 19px); }
+  .engraved-navigation-left,
+  .engraved-navigation-resources { justify-content: center; gap: 5px clamp(7px, 2vw, 17px); }
+  .engraved-navigation-left { grid-row: 2; grid-column: 1; }
+  .engraved-navigation > .engraved-brand { grid-row: 1; grid-column: 1 / -1; font-size: clamp(51px, 9vw, 69px); }
+  .engraved-navigation .mark-ghost { width: clamp(41px, 6.8vw, 58px); margin-bottom: 5px; }
+  .engraved-navigation-right { display: contents; }
+  .engraved-navigation-resources { grid-row: 2; grid-column: 2; }
+  .engraved-navigation-tools { position: static; grid-row: 1; grid-column: 2; justify-self: end; flex-direction: column; gap: 2px; }
+  .engraved-hero-content { padding-top: 25px; }
+  .engraved-heading { max-width: 17ch; font-size: clamp(37px, 9.85vw, 62px); }
+  .engraved-subtitle { margin-top: 10px; }
+  .engraved-hero-scene { min-height: clamp(310px, 76vw, 425px); }
+  html[lang="zh-CN"] .engraved-heading { font-size: clamp(30px, 8.2vw, 54px); }
+  html[lang="zh-CN"] .engraved-navigation { font-size: clamp(13px, 3vw, 17px); }
+}
+
+@media (max-width: 375px) {
+  .engraved-header { padding-inline: 10px; }
+  .engraved-navigation { column-gap: 8px; }
+  .engraved-hero-content { padding-inline: 11px; }
+  .engraved-version { column-gap: 7px; }
+  .engraved-version span + span::before { margin-right: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraved-cursor { display: none; }
+}

@@ -1,41 +1,47 @@
 "use client";
 
-import { useState } from "react";
-import { sourceLinks } from "@/lib/links";
+import { useRef, useState } from "react";
+import { previewVersion, sourceLinks } from "@/lib/links";
 import { useLanguage } from "@/components/LanguageProvider";
+import TypedText from "@/components/TypedText";
 
-const checksum = "a3f2adf45d95ee1e213e3235c5cd73b104b3b3bfeebb4dc5c792fb7bc95a995b";
-const commands = 'codex plugin marketplace add "$HOME/Downloads/yosh-standalone-marketplace"\ncodex plugin add yosh-local-dev@yosh-standalone-testing';
+const commands = `curl -fsSL ${sourceLinks.installer} -o install-yosh.sh && /bin/sh install-yosh.sh`;
 const copy = {
   en: {
-    eyebrow: "01 / GET THE PLUGIN", title: ["A new capability.", "In your Codex."],
-    body: "Download Yosh, then let Codex handle the installation. The package includes its own local backend. No separate Node.js installation needed.",
-    version: "0.2.13 · Preview · Apple Silicon macOS", download: "Download plugin ZIP ↓", hash: "SHA-256 checksum ↗",
-    tabs: ["Ask Codex", "Use the terminal"], prompt: "Install the Yosh plugin from this website’s 0.2.13 package. Verify the checksum, add its local marketplace, then install the plugin. Check the connection only; do not create a wallet, authorize spending or make a payment.",
-    copyPrompt: "Copy instructions for Codex", copyCommands: "Copy commands", copied: "Copied — paste into Codex", commandsCopied: "Commands copied", failed: "Copy failed. Select and copy the text below.",
-    promptHelp: "Paste into a Codex chat with local execution access. Codex can download and install the package for you. Review any installation prompts it presents.",
-    terminalHelp: "With the Codex CLI installed, extract the ZIP into Downloads. Keep the yosh-standalone-marketplace folder there, then run:",
-    next: ["Reconnect the plugin", "After installation, start a new Codex chat or reconnect the plugin. Its current display name is “Yosh Dev — 开发验收版”."],
-    check: 'Use Yosh on Mainnet to check connection, wallet, Grant and daily allowance. Only read status; do not purchase or recover a payment.',
-    checkLabel: "YOUR FIRST MESSAGE", boundaryTitle: "Before your first purchase",
-    boundary: "Mainnet needs an existing configured Yosh wallet and spending controls. New Mainnet wallet setup is not included yet. Devnet uses separate test funds. Installation does not grant payment authority.",
-    scope: "x402 + MPP Solana Charge · USDC on Solana · MPP needs a separate Grant and SOL fee cap.",
-    legacy: "Looking for the older macOS App?", legacyLink: "0.1.0 Beta release ↗", legacyNote: "Historical download; does not include this plugin or its MPP workflow.",
+    eyebrow: "INSTALLATION", title: ["Install on your Mac.", "Connect your agent."],
+    body: "Ask your local agent to install Yosh. On a fresh Mac, start with test funds on Devnet. Live payments use an existing Yosh Mainnet wallet and spending settings.",
+    version: "Developer preview", download: "Download the ZIP ↓", hash: "SHA-256 checksum ↗",
+    manual: "For a manual install, verify and extract the ZIP, then run",
+    tabs: ["Ask your agent", "Use Terminal"],
+    prompt: `Use the official Yosh installation guide on my Apple Silicon Mac. Check for an existing installation first. Help me connect this local agent and report its connection status. This request covers installation and connection only.\n\n${sourceLinks.installation}`,
+    copyPrompt: "Copy installation request", copyCommands: "Copy installer command", copied: "Copied", failed: "Select the instructions below to copy them.",
+    promptHelp: "Paste this into a local agent that can run commands on your Mac.",
+    terminalHelp: "Run this command in Terminal. The installer checks the ZIP, then asks which installed agents to connect.",
+    next: "Choose your first step",
+    check: "Use Yosh to show my three most recent purchases. Only read the Mainnet statement.",
+    checkLabel: "Already have a Yosh Mainnet wallet? Ask your agent", guide: "Local setup and upgrades ↗", codexGuide: "Full Codex plugin setup ↗",
+    boundaryTitle: "Using Dot in ChatGPT", boundary: "A private ChatGPT plugin connects to Yosh through an OpenAI Tunnel. Approve statement access on your Mac and keep it online to read purchases in Dot.",
+    dotGuide: "Connect Dot to your statement ↗",
+    fresh: "First time using Yosh?", freshNote: "Set up a Devnet wallet on your Mac and try a purchase with test funds.",
+    freshGuide: "Start on Devnet ↗",
   },
   zh: {
-    eyebrow: "01 / 安装插件", title: ["新的能力。", "就在你的 Codex。"],
-    body: "下载 Yosh，再交给 Codex 完成安装。插件自带本地后端，无需额外安装 Node.js。",
-    version: "0.2.13 · 预览版 · Apple Silicon macOS", download: "下载插件 ZIP ↓", hash: "SHA-256 校验值 ↗",
-    tabs: ["交给 Codex", "使用终端"], prompt: "请从本网站下载 Yosh 0.2.13 插件包，校验文件，添加本地 marketplace 并安装插件。安装后只检查连接；不要创建钱包、授予消费权限或发起付款。",
-    copyPrompt: "复制指令，交给 Codex", copyCommands: "复制安装命令", copied: "已复制，请粘贴到 Codex", commandsCopied: "安装命令已复制", failed: "复制失败，请选中下方文字手动复制。",
-    promptHelp: "粘贴到可以执行本地命令的 Codex 对话。Codex 可以代你下载和安装；如出现安装确认，请审阅后操作。",
-    terminalHelp: "已安装 Codex CLI 时，将 ZIP 解压到“下载”目录，保留其中的 yosh-standalone-marketplace 文件夹，然后执行：",
-    next: ["重新连接插件", "安装后新建 Codex 对话，或重新连接插件。目前显示名称为「Yosh Dev — 开发验收版」。"],
-    check: "使用 Yosh 在 Mainnet 上检查连接、钱包、Grant 和每日额度。只读查询，不购买，也不恢复付款。",
-    checkLabel: "安装后的第一句话", boundaryTitle: "第一次购买前",
-    boundary: "主网需已有的 Yosh 钱包和支出配置，目前尚未包含首次主网钱包配置。测试网使用隔离的测试资金。安装插件本身不会授予付款权限。",
-    scope: "x402 + MPP Solana Charge · Solana USDC · MPP 需单独的 Grant 和 SOL 费用上限。",
-    legacy: "在找旧版 macOS App？", legacyLink: "0.1.0 Beta 发布页 ↗", legacyNote: "历史下载，不包含当前插件及其 MPP 使用流程。",
+    eyebrow: "本机安装", title: ["在 Mac 上安装 Yosh。", "接入你的 Agent。"],
+    body: "让本机 Agent 帮你安装 Yosh。首次使用可以先在测试网体验。使用真实资金付款，需要已有的 Yosh 主网钱包和支出配置。",
+    version: "开发预览版", download: "下载 ZIP 安装包 ↓", hash: "SHA-256 校验值 ↗",
+    manual: "手动安装时，校验并解压 ZIP，再进入解压所得目录运行",
+    tabs: ["请 Agent 安装", "使用终端"],
+    prompt: `请按 Yosh 官方指南，在我的 Apple Silicon Mac 上安装 Yosh。先检查已有的安装，再帮我接入当前本机 Agent，并报告连接状态。本次操作仅限安装与连接。\n\n${sourceLinks.installation}`,
+    copyPrompt: "复制安装请求", copyCommands: "复制安装命令", copied: "已复制", failed: "请选中下方指令手动复制。",
+    promptHelp: "将这段话粘贴给可以在 Mac 上执行命令的本机 Agent。",
+    terminalHelp: "在终端运行这条命令。安装器会校验 ZIP，再让你从已安装的 Agent 中选择要接入的对象。",
+    next: "安装后，从这里开始",
+    check: "用 Yosh 显示我最近三笔购买记录。本次只读取主网账单。",
+    checkLabel: "已有 Yosh 主网钱包？打开新对话查账", guide: "本机安装与升级指南 ↗", codexGuide: "Codex 完整插件安装指南 ↗",
+    boundaryTitle: "在 ChatGPT 的 Dot 中查账", boundary: "通过私有 ChatGPT 插件和 OpenAI Tunnel 连接 Yosh。在 Mac 上确认查账权限，并让 Mac 保持在线，就能在 Dot 中查看购买记录。",
+    dotGuide: "为 Dot 接入账单 ↗",
+    fresh: "第一次使用 Yosh？", freshNote: "先在 Mac 上配置独立的测试网钱包，用测试资金体验一次购买。",
+    freshGuide: "从测试网开始 ↗",
   },
 };
 
@@ -45,19 +51,24 @@ export default function GetStartedSection() {
   const [mode, setMode] = useState<"agent" | "terminal">("agent");
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const [fallback, setFallback] = useState("");
+  const copyAttempt = useRef(0);
+  const [feedbackVersion, setFeedbackVersion] = useState(0);
+  const copyLabel = mode === "agent" ? c.copyPrompt : c.copyCommands;
 
   async function copyInstall() {
-    const url = new URL(sourceLinks.pluginDownload, window.location.origin).href;
-    const instruction = `${c.prompt}\n\nPackage: ${url}\nSHA-256: ${checksum}\n\nCheck that this is Apple Silicon macOS and that the Codex CLI supports plugin installation. If Yosh is already installed, report its version and ask before replacing it or stopping a running backend. Otherwise download the ZIP, verify SHA-256, and extract it into a new folder under Downloads. Use the absolute path of the extracted yosh-standalone-marketplace folder for:\ncodex plugin marketplace add <absolute-path-to-yosh-standalone-marketplace>\ncodex plugin add yosh-local-dev@yosh-standalone-testing\n\nReport installation status. Do not change wallets, Grants, budgets or pause state, and do not pay or recover a payment.`;
-    const value = mode === "agent" ? instruction : commands;
+    const attempt = ++copyAttempt.current;
+    const value = mode === "agent" ? c.prompt : commands;
     try {
       await navigator.clipboard.writeText(value);
+      if (attempt !== copyAttempt.current) return;
       setState("copied");
       setFallback("");
     } catch {
+      if (attempt !== copyAttempt.current) return;
       setFallback(value);
       setState("failed");
     }
+    setFeedbackVersion(attempt);
   }
 
   return (
@@ -68,26 +79,48 @@ export default function GetStartedSection() {
           <div className="section-copy">
             <h2 className="editorial-title" id="get-started-title">{c.title[0]}<br />{c.title[1]}</h2>
             <p className="editorial-body">{c.body}</p>
-            <p className="plugin-version">{c.version}</p>
-            <a className="intro-download-button" href={sourceLinks.pluginDownload} download>{c.download}</a>
+            <p className="plugin-version">{previewVersion} · {c.version} · Apple Silicon macOS</p>
+            <a className="intro-download-button" href={sourceLinks.pluginDownload}>{c.download}</a>
             <a className="plugin-checksum text-link" href={sourceLinks.pluginChecksum} target="_blank" rel="noreferrer">{c.hash}</a>
+            <p className="plugin-version">{c.manual} <code>./Install.command --interactive</code>{locale === "zh" ? "。" : "."}</p>
+            <a className="plugin-checksum text-link" href={sourceLinks.installation} target="_blank" rel="noreferrer">{c.guide}</a>
+            <a className="plugin-checksum text-link" href={`${sourceLinks.mcp}#codex`} target="_blank" rel="noreferrer">{c.codexGuide}</a>
           </div>
           <div className="plugin-install-card">
             <div className="plugin-install-tabs" role="group" aria-label={locale === "zh" ? "安装方式" : "Installation method"}>
-              {(["agent", "terminal"] as const).map((value, index) => <button type="button" key={value} aria-pressed={mode === value} onClick={() => { setMode(value); setState("idle"); setFallback(""); }}>{c.tabs[index]}</button>)}
+              {(["agent", "terminal"] as const).map((value, index) => <button type="button" key={value} aria-pressed={mode === value} onClick={() => { copyAttempt.current++; setMode(value); setState("idle"); setFallback(""); }}>{c.tabs[index]}</button>)}
             </div>
             <div className="plugin-install-content">
               <p className="plugin-method-note">{mode === "agent" ? c.promptHelp : c.terminalHelp}</p>
-              {mode === "agent" ? <p className="plugin-agent-prompt">{c.prompt}</p> : <pre className="plugin-code"><code>{commands}</code></pre>}
-              <button type="button" className="plugin-copy-button" onClick={copyInstall}>{mode === "agent" ? c.copyPrompt : c.copyCommands}<span aria-hidden="true">↗</span></button>
-              <p className="plugin-copy-status" role="status">{state === "copied" ? mode === "agent" ? c.copied : c.commandsCopied : state === "failed" ? c.failed : ""}</p>
-              {fallback && <textarea className="plugin-copy-fallback" aria-label={c.copyPrompt} readOnly value={fallback} onFocus={(event) => event.currentTarget.select()} />}
-              <div className="plugin-next"><h3>{c.next[0]}</h3><p>{c.next[1]}</p><span className="plugin-message-label">{c.checkLabel}</span><p className="plugin-first-message">{c.check}</p></div>
+              <div className="plugin-instructions">
+                {mode === "agent" ? (
+                  <p className="plugin-agent-prompt"><TypedText className="plugin-command-text" text={c.prompt} speed={9} /></p>
+                ) : (
+                  <pre className="plugin-code"><code><TypedText className="plugin-command-text" text={commands} speed={3} /></code></pre>
+                )}
+                <button type="button" className="plugin-command-copy" aria-label={copyLabel} onClick={copyInstall}>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <p className="plugin-copy-status" role="status">
+                {state === "copied" ? <TypedText className="plugin-command-status" text={c.copied} play={feedbackVersion} /> : state === "failed" ? c.failed : ""}
+              </p>
+              {fallback && <textarea className="plugin-copy-fallback" aria-label={copyLabel} readOnly value={fallback} onFocus={(event) => event.currentTarget.select()} />}
+              <div className="plugin-next">
+                <h3>{c.next}</h3>
+                <span className="plugin-message-label">{c.fresh}</span>
+                <p>{c.freshNote} <a className="text-link" href={`${sourceLinks.installation}#start-in-devnet-on-a-fresh-mac`} target="_blank" rel="noreferrer">{c.freshGuide}</a></p>
+                <span className="plugin-message-label">{c.checkLabel}</span>
+                <p className="plugin-first-message">{c.check}</p>
+              </div>
             </div>
           </div>
         </div>
-        <div className="plugin-install-boundary"><h3>{c.boundaryTitle}</h3><p>{c.boundary}</p><p>{c.scope}</p></div>
-        <div className="plugin-legacy"><span>{c.legacy}</span> <a href={sourceLinks.release} target="_blank" rel="noreferrer">{c.legacyLink}</a><p>{c.legacyNote}</p></div>
+        <div className="plugin-install-boundary">
+          <h3>{c.boundaryTitle}</h3>
+          <p>{c.boundary}</p>
+          <a className="text-link" href={sourceLinks.dot} target="_blank" rel="noreferrer">{c.dotGuide}</a>
+        </div>
       </div>
     </section>
   );
