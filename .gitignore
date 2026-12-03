@@ -5,3 +5,10 @@ out/
 .DS_Store
 .env*
 !.env.example
+
+# Retrieved from the pinned Yosh installer release before serving the site.
+.installer-download-*/
+/public/downloads/yosh-0.2.20-macos-installer.*.zip
+/public/downloads/yosh-0.2.23-portable.*-windows*.zip
+/public/downloads/yosh-portable-installer-*.tgz
+/public/downloads/yosh.tgz

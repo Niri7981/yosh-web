@@ -7,14 +7,12 @@ export const primaryChapters = [
 
 export const previewVersion = "0.2.20";
 const repository = "https://github.com/Niri7981/Yosh";
-const previewTag = `v${previewVersion}-preview`;
-const previewAssets = `${repository}/releases/download/${previewTag}`;
 const guides = `${repository}/blob/main/docs/guides`;
 
 export const sourceLinks = {
-  installer: `${previewAssets}/install-yosh.sh`,
-  pluginDownload: `${previewAssets}/yosh-local-dev.zip`,
-  pluginChecksum: `${previewAssets}/yosh-local-dev.zip.sha256`,
+  installer: "/mac.sh",
+  pluginDownload: `/downloads/yosh-${previewVersion}-macos-installer.2.zip`,
+  pluginChecksum: `/downloads/yosh-${previewVersion}-macos-installer.2.zip.sha256`,
   github: repository,
   githubProfile: "https://github.com/Niri7981",
   xProfile: "https://x.com/nirimyq",
