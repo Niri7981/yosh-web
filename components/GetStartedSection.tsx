@@ -48,7 +48,7 @@ const copy = {
 };
 
 const windowsCommands = "irm https://2049-web.vercel.app/win.ps1 | iex";
-const windowsZip = "/downloads/yosh-0.2.23-portable.1-windows-installer.2.zip";
+const windowsZip = "/downloads/yosh-0.2.23-portable.1-windows-installer.3.zip";
 
 function WindowsInstall() {
   const { locale } = useLanguage();

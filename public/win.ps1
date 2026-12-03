@@ -8,9 +8,9 @@
     }
 
     $version = '0.2.23-portable.1'
-    $expectedHash = '79b6345ea4c2f2034d0012ee8ce75ffecbc6a439496c20bf62b365d563aca91c'
+    $expectedHash = 'cb4db7e338cae633f263e4570c86ba3a5f9b90cf66a0a9d375e5c76301781da4'
     if ($expectedHash -notmatch '^[0-9a-f]{64}$') { throw 'The Yosh installer is missing its release checksum.' }
-    $source = "https://2049-web.vercel.app/downloads/yosh-0.2.23-portable.1-windows-installer.2.zip"
+    $source = "https://2049-web.vercel.app/downloads/yosh-0.2.23-portable.1-windows-installer.3.zip"
 
     # Machine scope selects the OS architecture even in a 32-bit PowerShell.
     $architecture = [Environment]::GetEnvironmentVariable('PROCESSOR_ARCHITECTURE', 'Machine')

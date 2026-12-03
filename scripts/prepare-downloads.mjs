@@ -15,6 +15,7 @@ const archives = [
   "yosh-0.2.20-macos-installer.2.zip",
   "yosh-0.2.23-portable.1-windows.zip",
   "yosh-0.2.23-portable.1-windows-installer.2.zip",
+  "yosh-0.2.23-portable.1-windows-installer.3.zip",
 ];
 const npmPackage = "yosh-portable-installer-0.2.23-portable.1.tgz";
 const npmDigest = "94aa9dd79369951f5df9e0f3b73e972a0fd10302c330bcf209dc1b22c235e5a1";
